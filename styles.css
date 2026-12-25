@@ -1,0 +1,350 @@
+/* Bếp Xanh Theo Mùa — Styles, Seasonal Themes & Smooth Micro-interactions */
+
+:root {
+  color-scheme: light;
+  --accent-1: #047857;
+  --accent-2: #10b981;
+  --glow-1: rgba(16, 185, 129, 0.22);
+  --glow-2: rgba(245, 158, 11, 0.16);
+  --glow-3: rgba(14, 165, 233, 0.12);
+}
+
+/* Subtle seasonal ambient mood */
+body[data-season="spring"] {
+  --glow-1: rgba(52, 211, 153, 0.26);
+  --glow-2: rgba(251, 191, 36, 0.14);
+  --glow-3: rgba(244, 114, 182, 0.14);
+}
+
+body[data-season="summer"] {
+  --glow-1: rgba(16, 185, 129, 0.22);
+  --glow-2: rgba(251, 146, 60, 0.20);
+  --glow-3: rgba(56, 189, 248, 0.18);
+}
+
+body[data-season="autumn"] {
+  --glow-1: rgba(5, 150, 105, 0.20);
+  --glow-2: rgba(245, 158, 11, 0.24);
+  --glow-3: rgba(234, 88, 12, 0.12);
+}
+
+body[data-season="winter"] {
+  --glow-1: rgba(4, 120, 87, 0.22);
+  --glow-2: rgba(14, 165, 233, 0.16);
+  --glow-3: rgba(217, 119, 6, 0.14);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Be Vietnam Pro', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: #f6f7f3;
+  background-image:
+    radial-gradient(at 0% 0%, var(--glow-1) 0px, transparent 42%),
+    radial-gradient(at 100% 10%, var(--glow-2) 0px, transparent 40%),
+    radial-gradient(at 50% 100%, var(--glow-3) 0px, transparent 48%);
+  background-attachment: fixed;
+  transition: background-image 0.6s ease;
+}
+
+/* Top scroll progress bar */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, #047857, #10b981, #f59e0b);
+  z-index: 60;
+  border-radius: 0 999px 999px 0;
+  transition: width 0.08s linear;
+  pointer-events: none;
+}
+
+/* Ambient floating hero orbs */
+.hero-shell {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-orb {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(52px);
+  pointer-events: none;
+  opacity: 0.65;
+  z-index: 0;
+  animation: floatOrb 12s ease-in-out infinite;
+}
+
+.hero-orb-1 {
+  width: 260px;
+  height: 260px;
+  background: var(--glow-1);
+  top: -80px;
+  left: -60px;
+}
+
+.hero-orb-2 {
+  width: 240px;
+  height: 240px;
+  background: var(--glow-2);
+  bottom: -90px;
+  right: -40px;
+  animation-delay: -5s;
+}
+
+@keyframes floatOrb {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(18px, -14px) scale(1.07); }
+}
+
+/* Custom scrollbars */
+.custom-scroll::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: #d6d3d1;
+  border-radius: 999px;
+}
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: #a8a29e;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Interactive Food Cards with lift + subtle shine */
+.food-card {
+  position: relative;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.24s ease;
+  will-change: transform;
+}
+
+.food-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.32) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 0.7s ease;
+  border-radius: inherit;
+}
+
+.food-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 36px -14px rgba(6, 78, 59, 0.20), 0 6px 14px -6px rgba(28, 25, 23, 0.08);
+  border-color: rgba(16, 185, 129, 0.45);
+}
+
+.food-card:hover::after {
+  transform: translateX(120%);
+}
+
+.food-card:active {
+  transform: translateY(-2px) scale(0.99);
+}
+
+.food-card-img {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+}
+
+.food-card:hover .food-card-img {
+  transform: scale(1.07);
+}
+
+/* Staggered card entrance (daily shuffle & filter updates) */
+@keyframes cardPop {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.card-pop {
+  animation: cardPop 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Star favorite pop */
+@keyframes starPop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.38) rotate(-10deg); }
+  75% { transform: scale(0.92) rotate(5deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.star-pop {
+  animation: starPop 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Shuffle button spin icon */
+@keyframes spinOnce {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.spin-once {
+  animation: spinOnce 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Header scroll polish */
+header.is-scrolled {
+  box-shadow: 0 8px 24px -16px rgba(28, 25, 23, 0.18);
+  border-bottom-color: rgba(214, 211, 209, 0.9);
+}
+
+.nav-link.is-active {
+  background-color: #ecfdf5;
+  color: #065f46;
+  font-weight: 600;
+}
+
+/* Modal & drawer entrance */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(22px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translate(-50%, 16px) scale(0.95); }
+  to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.22s ease-out;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-slide-right {
+  animation: slideInRight 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-toast {
+  animation: toastIn 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Tactile button press */
+.btn-tactile {
+  transition: transform 0.16s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-tactile:hover {
+  transform: translateY(-1px);
+}
+
+.btn-tactile:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* Accordion polish */
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+details[open] .chevron-icon {
+  transform: rotate(180deg);
+}
+
+.chevron-icon {
+  transition: transform 0.22s ease;
+}
+
+/* Pillar & info cards hover */
+.soft-card {
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+}
+
+.soft-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px -16px rgba(6, 78, 59, 0.18);
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+/* Back-to-top button */
+#back-to-top {
+  transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#back-to-top.is-hidden {
+  opacity: 0;
+  transform: translateY(16px) scale(0.9);
+  pointer-events: none;
+}
+
+/* Subtle pulse dot */
+@keyframes softPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.25); }
+}
+
+.pulse-dot {
+  animation: softPulse 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+  }
+}

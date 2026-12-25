@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bếp Xanh Theo Mùa — Gợi Ý Ăn Ngon Lành Mạnh Việt Nam (150 Công Thức)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="text-stone-800 antialiased selection:bg-emerald-200 selection:text-emerald-950" data-season="winter">
+
+  <!-- Thanh tiến độ cuộn trang -->
+  <div id="scroll-progress" class="no-print"></div>
+
+  <!-- Header -->
+  <header id="site-header" class="bg-white/85 backdrop-blur-md border-b border-stone-200/80 sticky top-0 z-30 transition-all no-print">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white flex items-center justify-center font-extrabold text-sm shadow-sm group-hover:scale-105 group-hover:rotate-3 transition">BX</div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-stone-900 leading-tight">Bếp Xanh Theo Mùa</h1>
+          <p class="text-[11px] sm:text-xs text-stone-500">Ăn ngon lành mạnh · Tươi mới theo mùa Việt Nam</p>
+        </div>
+      </a>
+
+      <nav class="flex items-center gap-1 sm:gap-1.5 text-xs sm:text-sm overflow-x-auto no-scrollbar">
+        <a href="#goi-y-hom-nay" data-nav="goi-y-hom-nay" class="nav-link px-2.5 sm:px-3 py-2 rounded-lg text-stone-600 hover:bg-stone-100 hover:text-stone-900 transition whitespace-nowrap">Hôm nay</a>
+        <a href="#kho-thuc-pham" data-nav="kho-thuc-pham" class="nav-link px-2.5 sm:px-3 py-2 rounded-lg text-stone-600 hover:bg-stone-100 hover:text-stone-900 transition whitespace-nowrap">Thực phẩm &amp; 150 món</a>
+        <a href="#nen-tang" data-nav="nen-tang" class="nav-link px-2.5 sm:px-3 py-2 rounded-lg text-stone-600 hover:bg-stone-100 hover:text-stone-900 transition whitespace-nowrap">Bí quyết ăn lành</a>
+        <a href="#canh-bao" data-nav="canh-bao" class="nav-link px-2.5 sm:px-3 py-2 rounded-lg text-stone-600 hover:bg-stone-100 hover:text-stone-900 transition whitespace-nowrap">Chọn món nhẹ nhàng</a>
+        <a href="#thuc-don" data-nav="thuc-don" class="nav-link px-2.5 sm:px-3 py-2 rounded-lg text-stone-600 hover:bg-stone-100 hover:text-stone-900 transition whitespace-nowrap">Thực đơn 7 ngày</a>
+        <button type="button" id="open-cart-btn" class="btn-tactile ml-1 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-700 text-white font-semibold hover:bg-emerald-800 whitespace-nowrap shadow-sm">
+          <span>Đi chợ</span>
+          <span id="cart-count-badge" class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-white text-emerald-800 text-[11px] font-bold">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-6xl mx-auto px-4 py-6 sm:py-8 space-y-12 sm:space-y-16">
+
+    <!-- HERO + BỘ CHỌN MÙA VIỆT NAM -->
+    <section class="hero-shell bg-white/90 backdrop-blur rounded-3xl border border-white/80 ring-1 ring-stone-200/70 p-6 sm:p-8 shadow-sm reveal">
+      <div class="hero-orb hero-orb-1"></div>
+      <div class="hero-orb hero-orb-2"></div>
+      <div class="relative z-10 grid lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-1 text-xs font-semibold">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 pulse-dot"></span>
+              <span id="current-date-pill">Đang tải mùa hiện tại…</span>
+            </span>
+            <span class="inline-flex items-center rounded-full bg-stone-100/90 text-stone-700 px-3 py-1 text-xs font-medium">
+              15 thực phẩm · 150 công thức dễ nấu
+            </span>
+          </div>
+
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-stone-900 leading-tight tracking-tight">
+            Mỗi ngày ăn ngon lành mạnh, <span class="bg-gradient-to-r from-emerald-700 via-teal-600 to-emerald-600 bg-clip-text text-transparent">tươi mới theo mùa Việt Nam</span>
+          </h2>
+          <p class="text-stone-600 text-sm sm:text-base leading-relaxed max-w-2xl">
+            Gợi ý mỗi ngày <strong>3 thực phẩm theo mùa</strong> kèm hình ảnh và <strong>10 công thức nấu ăn nhẹ vị – ít đường</strong> cho từng loại: cá hồi, cá thu, rau xanh đậm, quả mọng, trà xanh, dầu ô liu, bơ, gia vị ấm tự nhiên, trái cây hằng ngày (ổi, táo, lê) và sữa không đường giàu Vitamin D &amp; Canxi.
+          </p>
+
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button type="button" onclick="setMode('standard')" id="btn-mode-standard" class="btn-tactile px-4 py-2.5 rounded-xl text-sm font-semibold bg-emerald-700 text-white shadow-sm hover:bg-emerald-800">
+              Ăn cân bằng hằng ngày
+            </button>
+            <button type="button" onclick="setMode('low-salt')" id="btn-mode-low-salt" class="btn-tactile px-4 py-2.5 rounded-xl text-sm font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200">
+              Chế độ ít đường &amp; muối
+            </button>
+          </div>
+        </div>
+
+        <!-- Panel chọn mùa -->
+        <div class="lg:col-span-5 bg-white/75 backdrop-blur-sm border border-emerald-200/80 rounded-2xl p-5 space-y-4 shadow-sm">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-emerald-950">Chọn mùa ở Việt Nam để tối ưu gợi ý</h3>
+            <span id="season-months-label" class="text-[11px] font-semibold text-emerald-800 bg-white px-2.5 py-0.5 rounded-full border border-emerald-200">—</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2" id="season-switcher">
+            <!-- JS render 4 mùa -->
+          </div>
+          <p id="season-summary" class="text-xs sm:text-sm text-emerald-900 leading-relaxed"></p>
+          <p id="season-tip" class="text-xs text-emerald-800 bg-white/80 rounded-xl p-3 border border-emerald-200/70"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHẦN 1: GỢI Ý 3 THỰC PHẨM MỖI NGÀY THEO MÙA -->
+    <section id="goi-y-hom-nay" class="space-y-4 scroll-mt-24 reveal">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Mỗi ngày 1 bộ 3 cân bằng</span>
+          <h3 class="text-xl sm:text-2xl font-bold text-stone-900 mt-0.5">Gợi ý 3 thực phẩm hôm nay</h3>
+          <p class="text-sm text-stone-500">Cân đối tự động: <strong>1 Đạm/Cá béo/Sữa D hoặc Tinh bột chậm</strong> + <strong>1 Rau xanh/Chất béo tốt/Trà xanh</strong> + <strong>1 Trái cây theo mùa</strong>.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="shuffle-daily-btn" class="btn-tactile inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-stone-300 text-stone-800 hover:bg-emerald-50 hover:border-emerald-300 hover:text-emerald-900 shadow-sm">
+            <span id="shuffle-icon" class="inline-block text-sm leading-none">↻</span>
+            <span>Đổi gợi ý 3 món khác</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="daily-trio-grid" class="grid md:grid-cols-3 gap-5">
+        <!-- JS render 3 card thực phẩm gợi ý mỗi ngày -->
+      </div>
+    </section>
+
+    <!-- PHẦN 2: KHO THỰC PHẨM & 150 CÔNG THỨC -->
+    <section id="kho-thuc-pham" class="space-y-5 scroll-mt-24 reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Mỗi loại kèm hình ảnh &amp; 10 công thức nấu ăn</span>
+          <h3 class="text-xl sm:text-2xl font-bold text-stone-900 mt-0.5">Kho thực phẩm tươi ngon theo mùa Việt Nam</h3>
+          <p class="text-sm text-stone-500">Bấm vào bất kỳ thẻ nào để mở chi tiết dinh dưỡng và chọn trong <strong>10 công thức ít đường, ít dầu xấu</strong>.</p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2 w-full md:w-auto">
+          <input id="food-search" type="search" placeholder="Tìm cá hồi, ổi, bơ, gừng, trà xanh…" class="w-full sm:w-64 px-3.5 py-2 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-600" />
+          <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white border border-stone-200 text-xs font-medium text-stone-700 cursor-pointer whitespace-nowrap select-none">
+            <input type="checkbox" id="filter-peak-only" class="rounded accent-emerald-700" />
+            <span>Chỉ rộ mùa đang chọn</span>
+          </label>
+          <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white border border-stone-200 text-xs font-medium text-stone-700 cursor-pointer whitespace-nowrap select-none">
+            <input type="checkbox" id="filter-favorites-only" class="rounded accent-amber-600" />
+            <span>Đã lưu (<span id="fav-count-inline">0</span>)</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Filter category chips -->
+      <div id="category-filters" class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+        <!-- JS render -->
+      </div>
+
+      <!-- Stats bar -->
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-stone-500">
+        <span id="food-result-count">Đang hiển thị 15 thực phẩm (150 công thức)</span>
+        <span>Mẹo: Bấm nút <strong>+ Đi chợ</strong> trên từng món hoặc công thức để gom danh sách.</span>
+      </div>
+
+      <!-- Food Grid -->
+      <div id="food-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- JS render -->
+      </div>
+    </section>
+
+    <!-- PHẦN 3: TRỌNG TÂM CHẤT BÉO TỐT, GIA VỊ TỰ NHIÊN, TINH BỘT & SỮA KHÔNG ĐƯỜNG -->
+    <section id="nen-tang" class="space-y-6 scroll-mt-24 reveal">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Bí quyết bữa ăn tươi lành</span>
+        <h3 class="text-xl sm:text-2xl font-bold text-stone-900 mt-0.5">Chất béo tốt, Gia vị tự nhiên &amp; Tinh bột cân bằng</h3>
+        <p class="text-sm text-stone-500">Kết hợp đúng nhóm nguyên liệu giúp món ăn đậm đà tự nhiên mà không cần nhiều muối, đường hay dầu chiên.</p>
+      </div>
+
+      <div id="health-pillars-grid" class="grid md:grid-cols-3 gap-4">
+        <!-- JS render -->
+      </div>
+
+      <!-- Góc sữa không đường bổ sung Vitamin D & Canxi -->
+      <div class="bg-white rounded-3xl border border-stone-200 p-6 sm:p-7 space-y-4 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="inline-flex items-center rounded-full bg-sky-50 text-sky-800 border border-sky-200 px-2.5 py-0.5 text-[11px] font-semibold">Thiết yếu khi dùng corticoid</span>
+            <h4 class="text-lg sm:text-xl font-bold text-stone-900 mt-1">Gợi ý sữa không đường bổ sung Vitamin D &amp; Canxi</h4>
+            <p class="text-xs sm:text-sm text-stone-500 mt-0.5">Thuốc corticoid dùng dài ngày dễ làm giảm mật độ xương. Hãy ưu tiên sữa <strong>không đường (0g added sugar)</strong>, đọc nhãn có <strong>Canxi &amp; Vitamin D3</strong>.</p>
+          </div>
+          <button type="button" onclick="openFoodModal('sua-khong-duong')" class="self-start sm:self-auto px-4 py-2 rounded-xl bg-sky-700 text-white text-xs sm:text-sm font-semibold hover:bg-sky-800 transition whitespace-nowrap">
+            Xem 10 công thức sữa không đường
+          </button>
+        </div>
+        <div id="dairy-guide-grid" class="grid md:grid-cols-3 gap-4">
+          <!-- JS render -->
+        </div>
+      </div>
+
+      <!-- Nhấn mạnh 3 trái cây ăn hằng ngày: Ổi, Táo, Lê -->
+      <div class="bg-emerald-50/70 rounded-3xl border border-emerald-200/80 p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-1.5 max-w-2xl">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-800">Trái cây ăn hằng ngày khuyến nghị</span>
+          <h4 class="text-lg font-bold text-stone-900">Ổi · Táo · Lê — ít đường, giàu Vitamin C &amp; chất xơ</h4>
+          <p class="text-xs sm:text-sm text-emerald-950/85">Ăn nguyên miếng 1–2 phần/ngày sau bữa chính (không ép lấy nước, không chấm muối ớt đường). Bấm nhanh để xem 10 công thức biến tấu cho từng loại:</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="openFoodModal('oi')" class="px-4 py-2 rounded-xl bg-white border border-emerald-300 text-emerald-900 text-xs sm:text-sm font-semibold hover:bg-emerald-100 transition">Ổi (10 món)</button>
+          <button type="button" onclick="openFoodModal('tao')" class="px-4 py-2 rounded-xl bg-white border border-emerald-300 text-emerald-900 text-xs sm:text-sm font-semibold hover:bg-emerald-100 transition">Táo (10 món)</button>
+          <button type="button" onclick="openFoodModal('le')" class="px-4 py-2 rounded-xl bg-white border border-emerald-300 text-emerald-900 text-xs sm:text-sm font-semibold hover:bg-emerald-100 transition">Lê (10 món)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHẦN 4: GỢI Ý GIẢM ĐƯỜNG & CHỌN CHẤT BÉO NHẸ CHO CƠ THỂ -->
+    <section id="canh-bao" class="space-y-4 scroll-mt-24 reveal">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Đổi món thông minh mỗi ngày</span>
+        <h3 class="text-xl sm:text-2xl font-bold text-stone-900 mt-0.5">Bí quyết giảm đường (nhất là khi dùng Corticoid) &amp; giữ mỡ máu đẹp</h3>
+        <p class="text-sm text-stone-500">So sánh nhanh nhóm nên tiết chế và lựa chọn tươi nhẹ hơn cho cơ thể.</p>
+      </div>
+
+      <div id="warnings-grid" class="grid md:grid-cols-2 gap-4">
+        <!-- JS render -->
+      </div>
+    </section>
+
+    <!-- PHẦN 5: THỰC ĐƠN MẪU 7 NGÀY -->
+    <section id="thuc-don" class="space-y-4 scroll-mt-24 reveal">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Gợi ý áp dụng ngay</span>
+          <h3 class="text-xl sm:text-2xl font-bold text-stone-900 mt-0.5">Thực đơn mẫu 7 ngày</h3>
+          <p class="text-sm text-stone-500" id="mode-caption">Đang hiển thị: Ăn cân bằng hằng ngày (dễ nấu tại nhà, tươi nhẹ theo mùa).</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white border border-stone-300 text-stone-700 hover:bg-stone-100 transition no-print">
+            In thực đơn
+          </button>
+          <button type="button" onclick="copyShoppingList()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-700 text-white hover:bg-emerald-800 transition no-print shadow-sm">
+            Sao chép danh sách đi chợ
+          </button>
+        </div>
+      </div>
+      <p id="copy-feedback" class="text-xs text-emerald-700 font-semibold hidden"></p>
+
+      <div id="meal-plan" class="grid md:grid-cols-2 gap-4">
+        <!-- JS render -->
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-stone-200 bg-white/80 backdrop-blur py-6 px-4 text-center text-xs text-stone-500 mt-10">
+    Bếp Xanh Theo Mùa · Dự án chia sẻ cộng đồng miễn phí (15 thực phẩm × 10 công thức = 150 món ngon) · Thông tin tham khảo dinh dưỡng hằng ngày.
+  </footer>
+
+  <!-- MODAL CHI TIẾT THỰC PHẨM & 10 CÔNG THỨC NẤU ĂN -->
+  <div id="food-modal" class="fixed inset-0 z-50 hidden no-print" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="absolute inset-0 bg-stone-950/60 backdrop-blur-[2px] animate-fade-in" onclick="closeFoodModal()"></div>
+    <div class="relative z-10 flex items-center justify-center min-h-screen p-3 sm:p-6">
+      <div class="bg-white w-full max-w-4xl max-h-[90vh] rounded-3xl shadow-2xl overflow-hidden flex flex-col animate-slide-up border border-stone-200">
+        <!-- Modal header image & close -->
+        <div class="relative h-48 sm:h-60 shrink-0 bg-stone-200">
+          <img id="modal-image" src="" alt="" class="w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-stone-950/85 via-stone-950/35 to-transparent"></div>
+          <button type="button" onclick="closeFoodModal()" aria-label="Đóng" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/95 text-stone-900 flex items-center justify-center font-bold hover:bg-white shadow-md transition">
+            ✕
+          </button>
+          <div class="absolute bottom-4 left-5 right-5 text-white space-y-1">
+            <div class="flex flex-wrap items-center gap-1.5" id="modal-badges"></div>
+            <h3 id="modal-title" class="text-xl sm:text-2xl font-extrabold leading-tight"></h3>
+            <p id="modal-subtitle" class="text-xs sm:text-sm text-stone-200"></p>
+          </div>
+        </div>
+
+        <!-- Modal scrollable content -->
+        <div class="overflow-y-auto custom-scroll p-5 sm:p-6 space-y-6">
+          <!-- Nutrition & Safety boxes -->
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+            <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 space-y-1">
+              <div class="font-bold text-emerald-900">Lưu ý Corticoid &amp; Đường</div>
+              <p id="modal-corticoid" class="text-emerald-950/85 leading-relaxed"></p>
+            </div>
+            <div class="rounded-2xl bg-amber-50 border border-amber-200 p-3.5 space-y-1">
+              <div class="font-bold text-amber-900">Mỡ máu &amp; Nội tạng</div>
+              <p id="modal-lipid" class="text-amber-950/85 leading-relaxed"></p>
+            </div>
+            <div class="rounded-2xl bg-stone-50 border border-stone-200 p-3.5 space-y-1 sm:col-span-2 lg:col-span-1">
+              <div class="font-bold text-stone-900">Phối gia vị &amp; chất béo tốt</div>
+              <p id="modal-pairing" class="text-stone-700 leading-relaxed"></p>
+            </div>
+          </div>
+
+          <div class="space-y-2 text-sm text-stone-700 leading-relaxed">
+            <p id="modal-summary"></p>
+            <p class="text-xs text-stone-500"><strong class="text-stone-700">Mẹo chọn mua:</strong> <span id="modal-shopping"></span></p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button type="button" id="modal-fav-btn" class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-stone-300 bg-white text-stone-800 hover:bg-stone-100 transition"></button>
+              <button type="button" id="modal-add-cart-btn" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-700 text-white hover:bg-emerald-800 transition">+ Thêm thực phẩm vào danh sách đi chợ</button>
+            </div>
+          </div>
+
+          <!-- 10 Recipes section -->
+          <div class="space-y-3 border-t border-stone-200 pt-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <h4 class="text-base sm:text-lg font-bold text-stone-900">
+                10 công thức nấu ăn đề xuất <span id="modal-recipe-count" class="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-full px-2 py-0.5 ml-1">10 món</span>
+              </h4>
+              <input id="modal-recipe-search" type="search" placeholder="Lọc trong 10 công thức…" class="sm:w-56 px-3 py-1.5 rounded-xl bg-stone-50 border border-stone-200 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-600/30" />
+            </div>
+
+            <div id="modal-recipes-list" class="space-y-2.5">
+              <!-- JS render 10 recipes -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DRAWER DANH SÁCH ĐI CHỢ -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden no-print" role="dialog" aria-modal="true">
+    <div class="absolute inset-0 bg-stone-950/50 backdrop-blur-[1px] animate-fade-in" onclick="closeCartDrawer()"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col animate-slide-right">
+      <div class="px-5 py-4 border-b border-stone-200 flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold text-stone-900">Danh sách đi chợ tươi ngon</h3>
+          <p class="text-xs text-stone-500">Gom nguyên liệu bạn đã chọn + thực phẩm cốt lõi</p>
+        </div>
+        <button type="button" onclick="closeCartDrawer()" class="w-8 h-8 rounded-full hover:bg-stone-100 text-stone-600 font-bold">✕</button>
+      </div>
+      <div id="cart-items-container" class="flex-1 overflow-y-auto custom-scroll p-5 space-y-3">
+        <!-- JS render -->
+      </div>
+      <div class="p-4 border-t border-stone-200 bg-stone-50 space-y-2">
+        <button type="button" onclick="copyShoppingList()" class="w-full py-2.5 rounded-xl bg-emerald-700 text-white text-sm font-semibold hover:bg-emerald-800 transition">
+          Sao chép toàn bộ danh sách
+        </button>
+        <button type="button" onclick="clearCartItems()" class="w-full py-2 rounded-xl bg-white border border-stone-300 text-stone-600 text-xs font-medium hover:bg-stone-100 transition">
+          Xóa các mục tự thêm
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nút lên đầu trang -->
+  <button type="button" id="back-to-top" aria-label="Lên đầu trang" class="is-hidden fixed bottom-5 right-5 z-40 w-11 h-11 rounded-full bg-emerald-700 text-white shadow-lg hover:bg-emerald-800 flex items-center justify-center text-lg font-bold no-print">
+    ↑
+  </button>
+
+  <!-- Toast feedback -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] hidden bg-stone-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-lg animate-toast no-print"></div>
+
+  <!-- Data scripts (classic script tags so file:// works cleanly without CORS) -->
+  <script src="data/guides.js"></script>
+  <script src="data/foods-core.js"></script>
+  <script src="data/foods-produce.js"></script>
+  <script src="data/foods-wellness.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
